@@ -1,15 +1,20 @@
-# encoding: UTF-8
+# frozen_string_literal: true
 
 require 'redmine'
 
 Redmine::Plugin.register :redmine_importer do
   name 'Issue Importer'
-  author 'Martin Liu / Leo Hourvitz / Stoyan Zhekov / Jérôme Bataille'
+  author 'Martin Liu / Leo Hourvitz / Stoyan Zhekov / Jérôme Bataille / Agileware Inc.'
   description 'Issue import plugin for Redmine.'
   version '1.2.2'
 
   project_module :importer do
-    permission :import, :importer => :index
+    permission :import, importer: :index
   end
-  menu :project_menu, :importer, { :controller => 'importer', :action => 'index' }, :caption => :label_import, :before => :settings, :param => :project_id
+  menu :project_menu,
+       :importer,
+       { controller: 'importer', action: 'index' },
+       caption: :label_import,
+       before: :settings,
+       param: :project_id
 end
